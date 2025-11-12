@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 Chia Tiền</title>
+<script src="https://cdn.jsdelivr.net/npm/dom-to-image-more@2.8.0/dist/dom-to-image-more.min.js"></script>
+
+<style>
+:root {
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --accent: #00bfa6;
+  --accent-light: #e6fffa;
+  --accent-strong: #00997e;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --shadow: rgba(0,0,0,0.05);
+}
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.wrap {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px 14px 80px;
+}
+h1 {
+  text-align: center;
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+p {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.person {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--shadow);
+  border: 1px solid var(--line);
+  margin: 14px 0;
+  overflow: hidden;
+}
+.person-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--accent-light);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.person-header:hover {
+  background: #dffff6;
+}
+.person-name-display {
+  font-weight: 600;
+  font-size: 16px;
+}
+.person-name-display span {
+  color: var(--muted);
+  font-style: italic;
+}
+.edit-name-btn {
+  background: none;
+  border: none;
+  color: var(--accent-strong);
+  font-size: 18px;
+  cursor: pointer;
+}
+.person-body {
+  display: none;
+  padding: 12px 14px 16px;
+}
+.person.open .person-body {
+  display: block;
+}
+.expense-row {
+  background: #f9fafb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.expense-row select, .expense-row input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 15px;
+}
+.remove-expense {
+  background: #fff;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 14px;
+}
+.add-expense {
+  width: 100%;
+  padding: 10px;
+  background: var(--info);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.toolbar button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-info { background: var(--info); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+#result-card {
+  display: none;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 18px;
+  margin-top: 20px;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+.card-header {
+  text-align: center;
+  color: var(--accent-strong);
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.section-title {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.person-details {
+  background: #f9fafb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.transfer-line {
+  background: var(--accent-light);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+#action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+#action-buttons button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  color: #fff;
+  font-size: 15px;
+}
+.save-btn { background: #10b981; }
+.copy-btn { background: #f59e0b; }
+
+@media (min-width: 768px) {
+  .expense-row { flex-direction: row; align-items: center; }
+  .expense-row select { flex: 0 0 120px; }
+  .expense-row input.amount { flex: 1; }
+  .expense-row input.note { flex: 2; }
+  .remove-expense { flex: 0 0 100px; }
+  .add-expense { max-width: 300px; }
+  #action-buttons { flex-direction: row; justify-content: center; }
+  #action-buttons button { width: 150px; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <h1>💎 Chia Tiền</h1>
+  <p>Nhập các khoản chi và nhận, hệ thống sẽ tự tính phần chênh lệch 💰</p>
+
+  <div id="people-container"></div>
+
+  <div class="toolbar">
+    <button class="btn-primary" onclick="addPerson()">+ Thêm người</button>
+    <button class="btn-info" onclick="calculateSplit()">💰 Tính toán</button>
+  </div>
+
+  <div id="result-card">
+    <div class="card-header">KẾT QUẢ CHIA TIỀN</div>
+    <div id="result"></div>
+    <div id="action-buttons">
+      <button class="save-btn" onclick="saveAsImage()">📸 Lưu ảnh</button>
+      <button class="copy-btn" onclick="copyImage()">📋 Copy ảnh</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function addPerson() {
+  const c = document.getElementById("people-container");
+  const p = document.createElement("div");
+  p.className = "person";
+  p.innerHTML = `
+    <div class="person-header" onclick="togglePerson(this)">
+      <div class="person-name-display"><span>Người mới</span></div>
+      <button class="edit-name-btn" onclick="editName(event, this)">✏️</button>
+    </div>
+    <div class="person-body">
+      <div class="expenses"></div>
+      <button class="add-expense" onclick="addExpense(this)">+ Thêm khoản</button>
+      <div class="toolbar">
+        <button class="btn-danger" onclick="this.closest('.person').remove()">Xóa người</button>
+      </div>
+    </div>`;
+  c.appendChild(p);
+  p.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function togglePerson(header) {
+  const person = header.closest(".person");
+  person.classList.toggle("open");
+}
+
+function editName(event, btn) {
+  event.stopPropagation();
+  const span = btn.previousElementSibling.querySelector("span");
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = ""; // Set value to empty string
+  input.style.fontSize = "16px";
+  input.style.border = "none";
+  input.style.outline = "none";
+  input.style.fontWeight = "600";
+  input.style.background = "transparent";
+  input.style.width = "100%";
+
+  input.onblur = () => {
+    const newName = input.value.trim();
+    if (newName !== "") span.textContent = newName;
+    input.replaceWith(span);
+  };
+  input.onkeydown = e => {
+    if (e.key === "Enter") input.blur();
+  };
+  span.replaceWith(input);
+  input.focus();
+}
+
+function addExpense(button) {
+  const exDiv = button.previousElementSibling;
+  const row = document.createElement("div");
+  row.className = "expense-row";
+  row.innerHTML = `
+    <select class="type">
+      <option value="chi">Chi</option>
+      <option value="nhan">Nhận</option>
+    </select>
+    <input type="number" class="amount" placeholder="Số tiền (k)">
+    <input type="text" class="note" placeholder="Ghi chú (VD: tiền nước...)">
+    <button class="remove-expense" onclick="this.parentElement.remove()">Xóa</button>`;
+  exDiv.appendChild(row);
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function calculateSplit() {
+  const people = document.querySelectorAll(".person");
+  const contributions = {}, details = {};
+  let total = 0;
+
+  people.forEach(p => {
+    const name = p.querySelector(".person-name-display span").textContent.trim();
+    if (!name) return;
+    const exps = p.querySelectorAll(".expense-row");
+    let sum = 0;
+    details[name] = [];
+    exps.forEach(e => {
+      const type = e.querySelector(".type").value;
+      const amt = parseFloat(e.querySelector(".amount").value);
+      const note = e.querySelector(".note").value.trim();
+      if (!isNaN(amt) && amt > 0) {
+        if (type === "chi") sum += amt; else sum -= amt;
+        details[name].push({ type, amt, note: note || "Không ghi chú" });
+      }
+    });
+    contributions[name] = sum;
+    total += sum;
+  });
+
+  const names = Object.keys(contributions);
+  if (!names.length) { alert("⚠️ Vui lòng nhập ít nhất một người!"); return; }
+
+  const avg = Math.round(total / names.length);
+  const balances = {};
+  names.forEach(n => balances[n] = contributions[n] - avg);
+  const cred = [], deb = [];
+  for (const [n, b] of Object.entries(balances)) {
+    if (b > 0) cred.push({ n, amt: b }); else if (b < 0) deb.push({ n, amt: -b });
+  }
+  cred.sort((a,b)=>b.amt-a.amt); deb.sort((a,b)=>b.amt-a.amt);
+  const pays = [];
+  let i=0,j=0;
+  while(i<deb.length&&j<cred.length){
+    const d=deb[i],c=cred[j];
+    const pay=Math.min(d.amt,c.amt);
+    pays.push(`<div class="transfer-line">${d.n} ➜ ${c.n}: <strong>${Math.round(pay)}k</strong></div>`);
+    d.amt-=pay;c.amt-=pay;
+    if(d.amt<1)i++;if(c.amt<1)j++;
+  }
+
+  let html = `<div class="section-title">📋 CHI TIẾT</div>`;
+  for(const [n,l] of Object.entries(details)){
+    html += `<div class="person-details"><strong>${n}</strong><br>`;
+    l.forEach(e => html += `• ${e.type==="nhan"?"➕ Nhận":"➖ Chi"} ${e.amt}k (${e.note})<br>`);
+    html += `<strong>Tổng: ${contributions[n]}k</strong></div>`;
+  }
+  html += `<div class="section-title">📊 TỔNG KẾT</div>
+           💵 Tổng cộng: <strong>${total}k</strong><br>
+           👥 Trung bình mỗi người: <strong>${avg}k</strong><br><br>`;
+  html += `<div class="section-title">💸 CHUYỂN TIỀN</div>`;
+  html += pays.length ? pays.join('') : "✅ Không cần chuyển tiền – tất cả đã cân bằng.";
+
+  document.getElementById("result").innerHTML = html;
+  document.getElementById("result-card").style.display = "block";
+  document.getElementById("result-card").scrollIntoView({ behavior: "smooth" });
+}
+
+function saveAsImage() {
+  const n = document.getElementById("result-card");
+  domtoimage.toPng(n, { quality: 1, scale: 3 })
+    .then(u => { const a = document.createElement("a"); a.download = "chia-tien.png"; a.href = u; a.click(); })
+    .catch(() => alert("Lỗi khi lưu ảnh!"));
+}
+
+function copyImage() {
+  const n = document.getElementById("result-card");
+  domtoimage.toBlob(n, { quality: 1, scale: 3 })
+    .then(async b => {
+      try { await navigator.clipboard.write([ new ClipboardItem({ "image/png": b }) ]); alert("✅ Đã copy ảnh"); }
+      catch { alert("⚠️ Trình duyệt không hỗ trợ copy ảnh."); }
+    });
+}
+
+addPerson();
+</script>
+</body>
+</html>
