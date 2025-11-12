@@ -253,6 +253,8 @@ function togglePerson(header) {
 
 function editName(event, btn) {
   event.stopPropagation();
+  const person = btn.closest(".person");
+  person.classList.add("open"); 
   const span = btn.previousElementSibling.querySelector("span");
   const input = document.createElement("input");
   input.type = "text";
